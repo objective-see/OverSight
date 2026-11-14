@@ -1573,6 +1573,11 @@ bail:
         content.subtitle = [NSString stringWithFormat:@"%@", event.device.localizedName];
     }
     
+    //date formatter for timestamp
+    NSDateFormatter* formatter = [[NSDateFormatter alloc] init];
+    formatter.dateStyle = NSDateFormatterShortStyle;
+    formatter.timeStyle = NSDateFormatterMediumStyle;
+    
     //have client?
     // use as body
     if(nil != event.client)
@@ -1591,6 +1596,9 @@ bail:
         //set body
         content.body = [NSString stringWithFormat:NSLocalizedString(@"Device: %@", @"Device: %@"), event.device.localizedName];
     }
+
+    NSString* timestamp = [NSString stringWithFormat:NSLocalizedString(@"Time: %@", @"Event date and time"), [formatter stringFromDate:event.timestamp]];
+    content.body = (0 != content.body.length) ? [NSString stringWithFormat:NSLocalizedString(@"%@\n%@", @"Notification details followed by event date and time"), content.body, timestamp] : timestamp;
     
     //init request
     request = [UNNotificationRequest requestWithIdentifier:NSUUID.UUID.UUIDString content:content trigger:NULL];

@@ -23,6 +23,23 @@
         }
       }
     },
+    "%@\n%@" : {
+      "comment" : "Notification details followed by event date and time",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@\n%2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@\n%2$@"
+          }
+        }
+      }
+    },
     "%@: disabled" : {
       "comment" : "%@: disabled",
       "localizations" : {
@@ -284,6 +301,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Proceso: %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "Time: %@" : {
+      "comment" : "Event date and time",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Time: %1$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora: %1$@"
           }
         }
       }
