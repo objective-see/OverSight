@@ -1575,15 +1575,15 @@ bail:
     
     //date formatter for timestamp
     NSDateFormatter* formatter = [[NSDateFormatter alloc] init];
-    formatter.dateStyle = NSDateFormatterNoStyle;
+    formatter.dateStyle = NSDateFormatterShortStyle;
     formatter.timeStyle = NSDateFormatterMediumStyle;
     
     //have client?
     // use as body
     if(nil != event.client)
     {
-        //set body with timestamp
-        content.body = [NSString stringWithFormat:NSLocalizedString(@"Process: %@ (%@)\nTime: %@", @"Process: %@ (%@)\nTime: %@"), event.client.name, (0 != event.client.pid.intValue) ? event.client.pid : NSLocalizedString(@"pid: unknown", @"pid: unknown"), [formatter stringFromDate:event.timestamp]];
+        //set body
+        content.body = [NSString stringWithFormat:NSLocalizedString(@"Process: %@ (%@)", @"Process: %@ (%@)"), event.client.name, (0 != event.client.pid.intValue) ? event.client.pid : NSLocalizedString(@"pid: unknown", @"pid: unknown")];
         
         //set category
         content.categoryIdentifier = CATEGORY_ACTION;
@@ -1593,9 +1593,12 @@ bail:
     }
     else if(nil != event.device)
     {
-        //set body with timestamp
-        content.body = [NSString stringWithFormat:NSLocalizedString(@"Device: %@\nTime: %@", @"Device: %@\nTime: %@"), event.device.localizedName, [formatter stringFromDate:event.timestamp]];
+        //set body
+        content.body = [NSString stringWithFormat:NSLocalizedString(@"Device: %@", @"Device: %@"), event.device.localizedName];
     }
+
+    NSString* timestamp = [NSString stringWithFormat:NSLocalizedString(@"Time: %@", @"Event date and time"), [formatter stringFromDate:event.timestamp]];
+    content.body = (0 != content.body.length) ? [NSString stringWithFormat:NSLocalizedString(@"%@\n%@", @"Notification details followed by event date and time"), content.body, timestamp] : timestamp;
     
     //init request
     request = [UNNotificationRequest requestWithIdentifier:NSUUID.UUID.UUIDString content:content trigger:NULL];

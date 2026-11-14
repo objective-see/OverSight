@@ -23,6 +23,23 @@
         }
       }
     },
+    "%@\n%@" : {
+      "comment" : "Notification details followed by event date and time",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@\n%2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@\n%2$@"
+          }
+        }
+      }
+    },
     "%@: disabled" : {
       "comment" : "%@: disabled",
       "localizations" : {
@@ -118,23 +135,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dispositivo: %@"
-          }
-        }
-      }
-    },
-    "Device: %@\nTime: %@" : {
-      "comment" : "Device: %@\nTime: %@",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Device: %1$@\nTime: %2$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dispositivo: %1$@\nHora: %2$@"
           }
         }
       }
@@ -305,19 +305,19 @@
         }
       }
     },
-    "Process: %@ (%@)\nTime: %@" : {
-      "comment" : "Process: %@ (%@)\nTime: %@",
+    "Time: %@" : {
+      "comment" : "Event date and time",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Process: %1$@ (%2$@)\nTime: %3$@"
+            "value" : "Time: %1$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proceso: %1$@ (%2$@)\nHora: %3$@"
+            "value" : "Hora: %1$@"
           }
         }
       }
