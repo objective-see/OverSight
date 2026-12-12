@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		3E130632692A5FEBD8220439 /* Event.m in Sources */ = {isa = PBXBuildFile; fileRef = CDCBF0DD26499DFF001D9F9A /* Event.m */; };
+		425700C34C9F77B8E70E0509 /* utilities.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D5C5F511F200B9200C0E94A /* utilities.m */; };
+		799CD2AFEEC9353B6C7AEC02 /* UtilitiesTests.m in Sources */ = {isa = PBXBuildFile; fileRef = EB8D8E23B41AA3A2E8E9A011 /* UtilitiesTests.m */; };
 		7D16D6941F64E43300DB3161 /* Update.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D16D6901F64E43300DB3161 /* Update.m */; };
 		7D16D6961F64E43300DB3161 /* UpdateWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D16D6931F64E43300DB3161 /* UpdateWindowController.m */; };
 		7D3B75141F13354900568828 /* StatusBarItem.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D3B74FD1F13354900568828 /* StatusBarItem.m */; };
@@ -14,6 +17,7 @@
 		7D7755E81F02E05B00D0017D /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D7755E71F02E05B00D0017D /* AppDelegate.m */; };
 		7D7755EB1F02E05B00D0017D /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D7755EA1F02E05B00D0017D /* main.m */; };
 		7DD25FF01F23B73C00277EC4 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7DD25FEF1F23B73C00277EC4 /* Assets.xcassets */; };
+		BA13FC28CBC0DA432F6F85DD /* EventLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C241F152D9D8D6F6D0D3C1D4 /* EventLogic.m */; };
 		CD22785F20434CAC00C72C76 /* StatusBarPopoverController.m in Sources */ = {isa = PBXBuildFile; fileRef = CD22785D20434CAB00C72C76 /* StatusBarPopoverController.m */; };
 		CD2F8008244551AC009C3D77 /* NSApplicationKeyEvents.m in Sources */ = {isa = PBXBuildFile; fileRef = CD2F8007244551AC009C3D77 /* NSApplicationKeyEvents.m */; };
 		CD2F800D24455333009C3D77 /* AboutWindowController.m in Sources */ = {isa = PBXBuildFile; fileRef = CD2F800B24455333009C3D77 /* AboutWindowController.m */; };
@@ -36,6 +40,10 @@
 		CDC60994263CBEE7006D1332 /* Client.m in Sources */ = {isa = PBXBuildFile; fileRef = CDC60993263CBEE7006D1332 /* Client.m */; };
 		CDCBF0DE26499DFF001D9F9A /* Event.m in Sources */ = {isa = PBXBuildFile; fileRef = CDCBF0DD26499DFF001D9F9A /* Event.m */; };
 		CDF660612B58639E00A238A2 /* OverSight Installer.app in Resources */ = {isa = PBXBuildFile; fileRef = CDF660602B58639E00A238A2 /* OverSight Installer.app */; };
+		E9887015A78E56F89E789D29 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = AECE43224BA2D40D3890DD91 /* Cocoa.framework */; };
+		EC4A70D59C0AB683F1D47BA1 /* Client.m in Sources */ = {isa = PBXBuildFile; fileRef = CDC60993263CBEE7006D1332 /* Client.m */; };
+		EDF984E5E3069BA03F7F8BF9 /* EventLogic.m in Sources */ = {isa = PBXBuildFile; fileRef = C241F152D9D8D6F6D0D3C1D4 /* EventLogic.m */; };
+		FD3AC455DCE24469037504F1 /* EventLogicTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 8E8EAA109A079AC61398829D /* EventLogicTests.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -51,6 +59,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		523F95350AF5F820C2376B84 /* EventLogic.h */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.h; path = EventLogic.h; sourceTree = "<group>"; };
 		7D16D68F1F64E43300DB3161 /* Update.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Update.h; sourceTree = "<group>"; };
 		7D16D6901F64E43300DB3161 /* Update.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Update.m; sourceTree = "<group>"; };
 		7D16D6921F64E43300DB3161 /* UpdateWindowController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UpdateWindowController.h; sourceTree = "<group>"; };
@@ -67,6 +76,10 @@
 		7D7755EA1F02E05B00D0017D /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
 		7D7755F11F02E05B00D0017D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		7DD25FEF1F23B73C00277EC4 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8E8EAA109A079AC61398829D /* EventLogicTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = EventLogicTests.m; sourceTree = "<group>"; };
+		AECE43224BA2D40D3890DD91 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		C241F152D9D8D6F6D0D3C1D4 /* EventLogic.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = EventLogic.m; sourceTree = "<group>"; };
+		CCEFF4F742E4E35049BEC140 /* OverSightTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OverSightTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		CD22785C20434CAB00C72C76 /* StatusBarPopoverController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StatusBarPopoverController.h; sourceTree = "<group>"; };
 		CD22785D20434CAB00C72C76 /* StatusBarPopoverController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StatusBarPopoverController.m; sourceTree = "<group>"; };
 		CD2F8006244551AB009C3D77 /* NSApplicationKeyEvents.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NSApplicationKeyEvents.h; sourceTree = "<group>"; };
@@ -106,6 +119,7 @@
 		CDCBF0DC26499DFF001D9F9A /* Event.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Event.h; sourceTree = "<group>"; };
 		CDCBF0DD26499DFF001D9F9A /* Event.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Event.m; sourceTree = "<group>"; };
 		CDF660602B58639E00A238A2 /* OverSight Installer.app */ = {isa = PBXFileReference; lastKnownFileType = wrapper.application; path = "OverSight Installer.app"; sourceTree = "<group>"; };
+		EB8D8E23B41AA3A2E8E9A011 /* UtilitiesTests.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = UtilitiesTests.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -116,9 +130,35 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AAD6B9C38F5451C568E8E50F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E9887015A78E56F89E789D29 /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		395A54CD42D67C520FD22FC2 /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				AECE43224BA2D40D3890DD91 /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		64C2B46324D88DD818B36C6A /* OverSightTests */ = {
+			isa = PBXGroup;
+			children = (
+				EB8D8E23B41AA3A2E8E9A011 /* UtilitiesTests.m */,
+				8E8EAA109A079AC61398829D /* EventLogicTests.m */,
+			);
+			name = OverSightTests;
+			path = ../Tests/OverSightTests;
+			sourceTree = "<group>";
+		};
 		7D3B75001F13354900568828 /* Base.lproj */ = {
 			isa = PBXGroup;
 			children = (
@@ -147,6 +187,7 @@
 				7D7755E51F02E05B00D0017D /* Source */,
 				CDAFF434203E55F300F27635 /* Frameworks */,
 				7D7755E41F02E05B00D0017D /* Products */,
+				64C2B46324D88DD818B36C6A /* OverSightTests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -154,6 +195,7 @@
 			isa = PBXGroup;
 			children = (
 				7D7755E31F02E05B00D0017D /* OverSight.app */,
+				CCEFF4F742E4E35049BEC140 /* OverSightTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -202,6 +244,8 @@
 				CD8641582CA161DF00803551 /* UpdateWindow.xib */,
 				7D16D6921F64E43300DB3161 /* UpdateWindowController.h */,
 				7D16D6931F64E43300DB3161 /* UpdateWindowController.m */,
+				523F95350AF5F820C2376B84 /* EventLogic.h */,
+				C241F152D9D8D6F6D0D3C1D4 /* EventLogic.m */,
 			);
 			name = Source;
 			path = Application;
@@ -219,6 +263,7 @@
 		CDAFF434203E55F300F27635 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				395A54CD42D67C520FD22FC2 /* OS X */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -233,6 +278,16 @@
 		};
 /* End PBXGroup section */
 
+/* Begin PBXHeadersBuildPhase section */
+		EED397238A20D2B8561283FC /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
 /* Begin PBXNativeTarget section */
 		7D7755E21F02E05B00D0017D /* Application */ = {
 			isa = PBXNativeTarget;
@@ -242,6 +297,7 @@
 				7D7755E01F02E05B00D0017D /* Frameworks */,
 				7D7755E11F02E05B00D0017D /* Resources */,
 				CDA88A782537CE1A00C469BF /* CopyFiles */,
+				EED397238A20D2B8561283FC /* Headers */,
 			);
 			buildRules = (
 			);
@@ -251,6 +307,23 @@
 			productName = loginItem;
 			productReference = 7D7755E31F02E05B00D0017D /* OverSight.app */;
 			productType = "com.apple.product-type.application";
+		};
+		92D429E768528E6292DCBE4F /* OverSightTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FD6370938F9D8D4FB86F73C8 /* Build configuration list for PBXNativeTarget "OverSightTests" */;
+			buildPhases = (
+				E27E9D6AFE5B929AEAF2ECBE /* Sources */,
+				AAD6B9C38F5451C568E8E50F /* Frameworks */,
+				9F7EF97B8242912F12114A60 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = OverSightTests;
+			productName = OverSightTests;
+			productReference = CCEFF4F742E4E35049BEC140 /* OverSightTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
 
@@ -295,6 +368,7 @@
 			projectRoot = "";
 			targets = (
 				7D7755E21F02E05B00D0017D /* Application */,
+				92D429E768528E6292DCBE4F /* OverSightTests */,
 			);
 		};
 /* End PBXProject section */
@@ -316,6 +390,13 @@
 				CD86414D2CA161CF00803551 /* MainMenu.xib in Resources */,
 				CD8641702CA1B5F300803551 /* InfoPlist.strings in Resources */,
 				7DD25FF01F23B73C00277EC4 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9F7EF97B8242912F12114A60 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -343,6 +424,20 @@
 				CDC60991263CBD36006D1332 /* AVMonitor.m in Sources */,
 				CD2F800D24455333009C3D77 /* AboutWindowController.m in Sources */,
 				7D16D6941F64E43300DB3161 /* Update.m in Sources */,
+				EDF984E5E3069BA03F7F8BF9 /* EventLogic.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E27E9D6AFE5B929AEAF2ECBE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				799CD2AFEEC9353B6C7AEC02 /* UtilitiesTests.m in Sources */,
+				425700C34C9F77B8E70E0509 /* utilities.m in Sources */,
+				BA13FC28CBC0DA432F6F85DD /* EventLogic.m in Sources */,
+				3E130632692A5FEBD8220439 /* Event.m in Sources */,
+				EC4A70D59C0AB683F1D47BA1 /* Client.m in Sources */,
+				FD3AC455DCE24469037504F1 /* EventLogicTests.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -422,6 +517,50 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		2EE5E0B009E910E8694D06F4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.objective-see.oversight.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				TEST_HOST = "";
+				USER_HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../Shared",
+					"$(SRCROOT)/Application",
+				);
+			};
+			name = Debug;
+		};
+		7985874D1549EF232E4D6D7B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.objective-see.oversight.tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				TEST_HOST = "";
+				USER_HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/../Shared",
+					"$(SRCROOT)/Application",
+				);
+			};
+			name = Release;
+		};
 		7D7755F21F02E05B00D0017D /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -536,7 +675,7 @@
 				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = NO;
 				CODE_SIGN_IDENTITY = "Developer ID Application";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2.4.0;
+				CURRENT_PROJECT_VERSION = 2.4.1;
 				DEVELOPMENT_TEAM = VBG97UB4TA;
 				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = "";
@@ -550,7 +689,7 @@
 				);
 				LIBRARY_SEARCH_PATHS = "";
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 2.4.0;
+				MARKETING_VERSION = 2.4.1;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.objective-see.oversight";
 				PRODUCT_NAME = OverSight;
@@ -565,7 +704,7 @@
 				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = NO;
 				CODE_SIGN_IDENTITY = "Developer ID Application";
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 2.4.0;
+				CURRENT_PROJECT_VERSION = 2.4.1;
 				DEVELOPMENT_TEAM = VBG97UB4TA;
 				ENABLE_HARDENED_RUNTIME = YES;
 				FRAMEWORK_SEARCH_PATHS = "";
@@ -579,7 +718,7 @@
 				);
 				LIBRARY_SEARCH_PATHS = "";
 				MACOSX_DEPLOYMENT_TARGET = 12.0;
-				MARKETING_VERSION = 2.4.0;
+				MARKETING_VERSION = 2.4.1;
 				ONLY_ACTIVE_ARCH = NO;
 				PRODUCT_BUNDLE_IDENTIFIER = "com.objective-see.oversight";
 				PRODUCT_NAME = OverSight;
@@ -604,6 +743,15 @@
 			buildConfigurations = (
 				7D7755F51F02E05B00D0017D /* Debug */,
 				7D7755F61F02E05B00D0017D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FD6370938F9D8D4FB86F73C8 /* Build configuration list for PBXNativeTarget "OverSightTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7985874D1549EF232E4D6D7B /* Release */,
+				2EE5E0B009E910E8694D06F4 /* Debug */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

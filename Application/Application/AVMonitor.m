@@ -12,6 +12,7 @@
 #import "consts.h"
 #import "Client.h"
 #import "AVMonitor.h"
+#import "EventLogic.h"
 #import "utilities.h"
 #import "AppDelegate.h"
 
@@ -42,6 +43,9 @@ extern os_log_t logHandle;
     
     //action category
     UNNotificationCategory* actionCategory = nil;
+    
+    //action category, for unidentified processes
+    UNNotificationCategory* unidentifiedCategory = nil;
     
     //super
     self = [super init];
@@ -86,8 +90,12 @@ extern os_log_t logHandle;
         //init category
         actionCategory = [UNNotificationCategory categoryWithIdentifier:CATEGORY_ACTION actions:@[allow, allowAlways, block] intentIdentifiers:@[] options:UNNotificationCategoryOptionCustomDismissAction];
         
+        //init category for unidentified processes
+        // no 'allow (always)', as there's no path to base a rule on
+        unidentifiedCategory = [UNNotificationCategory categoryWithIdentifier:CATEGORY_ACTION_UNIDENTIFIED actions:@[allow, block] intentIdentifiers:@[] options:UNNotificationCategoryOptionCustomDismissAction];
+        
         //set categories
-        [UNUserNotificationCenter.currentNotificationCenter setNotificationCategories:[NSSet setWithObjects:closeCategory, actionCategory, nil]];
+        [UNUserNotificationCenter.currentNotificationCenter setNotificationCategories:[NSSet setWithObjects:closeCategory, actionCategory, unidentifiedCategory, nil]];
         
         //per device events
         self.deviceEvents = [NSMutableDictionary dictionary];
@@ -539,10 +547,10 @@ extern os_log_t logHandle;
 -(void)processAttributions:(NSMutableArray*)newAudioAttributions newCameraAttributions:(NSMutableArray*)newCameraAttributions
 {
     //audio differences
-    NSOrderedCollectionDifference* audioDifferences = nil;
+    AttributionChange* audioDifferences = nil;
     
     //camera differences
-    NSOrderedCollectionDifference* cameraDifferences = nil;
+    AttributionChange* cameraDifferences = nil;
     
     //client
     __block Client* client = nil;
@@ -553,21 +561,10 @@ extern os_log_t logHandle;
     //dbg msg
     os_log_debug(logHandle, "method '%s' invoked", __PRETTY_FUNCTION__);
     
-    //diff audio differences
-    if( (nil != newAudioAttributions) &&
-        (nil != self.audioAttributions) )
-    {
-        //diff
-        audioDifferences = [newAudioAttributions differenceFromArray:self.audioAttributions];
-    }
-    
-    //diff camera differences
-    if( (nil != newCameraAttributions) &&
-        (nil != self.cameraAttributions) )
-    {
-        //diff
-        cameraDifferences = [newCameraAttributions differenceFromArray:self.cameraAttributions];
-    }
+    //diff audio, camera attributions
+    // nil if there's nothing (yet) to compare against
+    audioDifferences = diffAttributions(self.audioAttributions, newAudioAttributions);
+    cameraDifferences = diffAttributions(self.cameraAttributions, newCameraAttributions);
     
     /* audio event logic */
     
@@ -583,7 +580,7 @@ extern os_log_t logHandle;
         
         //audio off?
         // sent event
-        if(0 == audioDifferences.insertions.count)
+        if(NSControlStateValueOff == audioDifferences.state)
         {
             //dbg msg
             os_log_debug(logHandle, "audio event: off");
@@ -604,11 +601,11 @@ extern os_log_t logHandle;
             os_log_debug(logHandle, "audio event: on");
             
             //send event for each process (attribution)
-            for(NSOrderedCollectionChange* audioAttribution in audioDifferences.insertions)
+            for(NSNumber* audioAttribution in audioDifferences.insertedPIDs)
             {
                 //init client from attribution
                 client = [[Client alloc] init];
-                client.pid = audioAttribution.object;
+                client.pid = audioAttribution;
                 client.path = valueForStringItem(getProcessPath(client.pid.intValue));
                 client.name = valueForStringItem(getProcessName(client.path));
                 
@@ -666,7 +663,7 @@ extern os_log_t logHandle;
             
         //camera off?
         // send event
-        if(0 == cameraDifferences.insertions.count)
+        if(NSControlStateValueOff == cameraDifferences.state)
         {
             //dbg msg
             os_log_debug(logHandle, "camera event: off");
@@ -687,11 +684,11 @@ extern os_log_t logHandle;
             os_log_debug(logHandle, "camera event: on");
             
             //send event for each process (attribution)
-            for(NSOrderedCollectionChange* cameraAttribution in cameraDifferences.insertions)
+            for(NSNumber* cameraAttribution in cameraDifferences.insertedPIDs)
             {
                 //init client from attribution
                 client = [[Client alloc] init];
-                client.pid = cameraAttribution.object;
+                client.pid = cameraAttribution;
                 client.path = valueForStringItem(getProcessPath(client.pid.intValue));
                 client.name = valueForStringItem(getProcessName(client.path));
                 
@@ -1335,6 +1332,9 @@ bail:
     //device's last event
     Event* deviceLastEvent = nil;
     
+    //decides if event should be shown
+    NotificationFilter* filter = nil;
+    
     //get device ID
     deviceID = [NSNumber numberWithInt:[self getAVObjectID:event.device]];
     if(0 == deviceID)
@@ -1349,145 +1349,16 @@ bail:
     //extract its last event
     deviceLastEvent = self.deviceEvents[deviceID];
     
-    //disabled?
-    // really shouldn't ever get here, but can't hurt to check
-    if(YES == [NSUserDefaults.standardUserDefaults boolForKey:PREF_IS_DISABLED])
-    {
-        //set result
-        result = NOTIFICATION_SPURIOUS;
-        
-        //dbg msg
-        os_log_debug(logHandle, "disable is set, so ignoring event");
-            
-        //bail
-        goto bail;
-    }
+    //init filter with current prefs and device state
+    filter = [[NotificationFilter alloc] init];
+    filter.defaults = NSUserDefaults.standardUserDefaults;
+    filter.builtInMicID = self.builtInMic.uniqueID;
+    filter.builtInCameraID = self.builtInCamera.uniqueID;
+    filter.lastMicOffID = self.lastMicOff.uniqueID;
+    filter.lastCameraOffID = self.lastCameraOff.uniqueID;
     
-    //inactive alerting off?
-    // ignore if event is an inactive/off
-    if( (NSControlStateValueOff == event.state) &&
-        (YES == [NSUserDefaults.standardUserDefaults boolForKey:PREF_DISABLE_INACTIVE]))
-    {
-        //set result
-        result = NOTIFICATION_SKIPPED;
-        
-        //dbg msg
-        os_log_debug(logHandle, "disable inactive alerts set, so ignoring inactive/off event");
-            
-        //bail
-        goto bail;
-    }
-    
-    //no external devices mode?
-    if(YES == [NSUserDefaults.standardUserDefaults boolForKey:PREF_NO_EXTERNAL_DEVICES_MODE])
-    {
-        //on?
-        // we have the device directly
-        if(NSControlStateValueOn == event.state)
-        {
-            //external device?
-            // don't show notification
-            if( (YES != [self.builtInMic.uniqueID isEqualToString:event.device.uniqueID]) &&
-                (YES != [self.builtInCamera.uniqueID isEqualToString:event.device.uniqueID]) )
-            {
-                //set result
-                result = NOTIFICATION_SKIPPED;
-                
-                //dbg msg
-                os_log_debug(logHandle, "ingore external devices is set, so ignoring external device 'on' event");
-                
-                //bail
-                goto bail;
-            }
-        }
-        
-        //off
-        // check last device that turned off
-        else
-        {
-            //mic
-            // check last mic off device
-            if( (Device_Microphone == event.deviceType) &&
-                (nil != self.lastMicOff) &&
-                (YES != [self.builtInMic.uniqueID isEqualToString:self.lastMicOff.uniqueID]) )
-            {
-                //set result
-                result = NOTIFICATION_SKIPPED;
-                
-                //dbg msg
-                os_log_debug(logHandle, "ingore external devices is set, so ignoring external mic 'off' event");
-                
-                //bail
-                goto bail;
-            }
-            
-            //camera
-            // check last camera off device
-            if( (Device_Camera == event.deviceType) &&
-                (nil != self.lastCameraOff) &&
-                (YES != [self.builtInCamera.uniqueID isEqualToString:self.lastCameraOff.uniqueID]) )
-            {
-                //set result
-                result = NOTIFICATION_SKIPPED;
-                
-                //dbg msg
-                os_log_debug(logHandle, "ingore external devices is set, so ignoring external camera 'off' event");
-                
-                //bail
-                goto bail;
-            }
-        }
-        
-    } //PREF_NO_EXTERNAL_DEVICES_MODE
-    
-    //macOS sometimes toggles delivers 2x events for same device
-    if(deviceLastEvent.deviceType == event.deviceType)
-    {
-        //ignore if last event was < 1.0s ago
-        if([event.timestamp timeIntervalSinceDate:deviceLastEvent.timestamp] < 1.0f)
-        {
-            //ignore if last event was same state
-            if( (deviceLastEvent.state == event.state) &&
-                ([event.timestamp timeIntervalSinceDate:deviceLastEvent.timestamp] < 1.0f) )
-            {
-                //set result
-                result = NOTIFICATION_SPURIOUS;
-                
-                //dbg msg
-                os_log_debug(logHandle, "ignoring event as it was same state as last (%ld), and happened <1.0s ago", (long)event.state);
-                
-                //bail
-                goto bail;
-            }
-        }
-        
-    } //same device
-
-    //client provided?
-    // check if its allowed
-    if(nil != event.client)
-    {
-        //match is simply: device and path
-        for(NSDictionary* allowedItem in [NSUserDefaults.standardUserDefaults objectForKey:PREFS_ALLOWED_ITEMS])
-        {
-            //match?
-            if( ([allowedItem[EVENT_DEVICE] intValue] == event.deviceType) &&
-                (YES == [allowedItem[EVENT_PROCESS_PATH] isEqualToString:event.client.path]) )
-            {
-                //set result
-                result = NOTIFICATION_SKIPPED;
-                
-                //dbg msg
-                os_log_debug(logHandle, "%{public}@ is allowed to access %d, so no notification will not be shown", event.client.path, event.deviceType);
-                
-                //done
-                goto bail;
-            }
-        }
-    }
-    
-    //set result
-    result = NOTIFICATION_DELIVER;
+    //decide
+    result = [filter decisionForEvent:event deviceID:event.device.uniqueID lastEvent:deviceLastEvent];
     
 bail:
     
@@ -1581,7 +1452,8 @@ bail:
         content.body = [NSString stringWithFormat:NSLocalizedString(@"Process: %@ (%@)", @"Process: %@ (%@)"), event.client.name, (0 != event.client.pid.intValue) ? event.client.pid : NSLocalizedString(@"pid: unknown", @"pid: unknown")];
         
         //set category
-        content.categoryIdentifier = CATEGORY_ACTION;
+        // unidentified processes can't be always allowed
+        content.categoryIdentifier = (YES == [event.client.path isEqualToString:UNKNOWN_ITEM]) ? CATEGORY_ACTION_UNIDENTIFIED : CATEGORY_ACTION;
         
         //set user info
         content.userInfo = @{EVENT_DEVICE:@(event.deviceType), EVENT_PROCESS_ID:event.client.pid, EVENT_PROCESS_PATH:event.client.path};
@@ -1634,14 +1506,8 @@ bail:
     //path to action
     NSString* action = nil;
     
-    //args
-    NSMutableString* args = nil;
-    
     //dbg msg
     os_log_debug(logHandle, "executing user action");
-    
-    //alloc
-    args = [NSMutableString string];
     
     //grab action
     action = [NSUserDefaults.standardUserDefaults objectForKey:PREF_EXECUTE_PATH];
@@ -1654,32 +1520,17 @@ bail:
         goto bail;
     }
     
-    //pass args?
-    if(YES == [NSUserDefaults.standardUserDefaults boolForKey:PREF_EXECUTE_ACTION_ARGS])
-    {
-        //add device
-        [args appendString:@"-device "];
-        (Device_Camera == event.deviceType) ? [args appendString:@"camera"] : [args appendString:@"microphone"];
-        
-        //add event
-        [args appendString:@" -event "];
-        (NSControlStateValueOn == event.state) ? [args appendString:@"on"] : [args appendString:@"off"];
-        
-        //add process
-        if(nil != event.client)
-        {
-            //add
-            [args appendString:@" -process "];
-            [args appendString:event.client.pid.stringValue];
-        }
-        
-        //add active device count
-        [args appendString:@" -activeCount "];
-        [args appendFormat:@"%lu", [self enumerateActiveDevices].count];
-    }
-    
     //exec user specified action
-    execTask(SHELL, @[@"-c", [NSString stringWithFormat:@"\"%@\" %@", action, args]], NO, NO);
+    // path and args are passed to the shell as parameters, never parsed as shell code
+    execTask(SHELL, userActionArguments(action,
+                                        [NSUserDefaults.standardUserDefaults boolForKey:PREF_EXECUTE_ACTION_ARGS],
+                                        event.deviceType,
+                                        event.state,
+                                        event.client.pid,
+                                        [self enumerateActiveDevices].count), NO, NO);
+    
+    //happy
+    wasExecuted = YES;
     
 bail:
     
@@ -1940,6 +1791,17 @@ bail:
     {
         //dbg msg
         os_log_debug(logHandle, "user clicked 'Allow Always'");
+        
+        //unidentified process?
+        // don't save a rule (e.g. alert was shown by an older version)
+        if(YES == [processPath isEqualToString:UNKNOWN_ITEM])
+        {
+            //dbg msg
+            os_log_debug(logHandle, "process is unidentified, so not adding to list of allowed items");
+            
+            //done
+            goto bail;
+        }
         
         //load allowed items
         allowedItems = [[NSUserDefaults.standardUserDefaults objectForKey:PREFS_ALLOWED_ITEMS] mutableCopy];
