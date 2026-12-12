@@ -173,34 +173,31 @@ bail:
 @end
 
 //arguments for /bin/bash, to run user's action
-// via the shell to handle binaries and scripts
+// bash runs "$0" "$@": path and args arrive as-is, never re-parsed by the shell
+// (still via bash, so scripts without a #! line run as before)
 NSArray<NSString*>* userActionArguments(NSString* actionPath, BOOL passArgs, int deviceType, NSControlStateValue state, NSNumber* pid, NSUInteger activeCount)
 {
     //args
-    NSMutableString* args = [NSMutableString string];
-    
+    NSMutableArray* arguments = [NSMutableArray arrayWithObjects:@"-c", @"\"$0\" \"$@\"", actionPath, nil];
+
     //pass args?
     if(YES == passArgs)
     {
         //add device
-        [args appendString:@"-device "];
-        (Device_Camera == deviceType) ? [args appendString:@"camera"] : [args appendString:@"microphone"];
-        
+        [arguments addObjectsFromArray:@[@"-device", (Device_Camera == deviceType) ? @"camera" : @"microphone"]];
+
         //add event
-        [args appendString:@" -event "];
-        (NSControlStateValueOn == state) ? [args appendString:@"on"] : [args appendString:@"off"];
-        
+        [arguments addObjectsFromArray:@[@"-event", (NSControlStateValueOn == state) ? @"on" : @"off"]];
+
         //add process
         if(nil != pid)
         {
-            [args appendString:@" -process "];
-            [args appendString:pid.stringValue];
+            [arguments addObjectsFromArray:@[@"-process", pid.stringValue]];
         }
-        
+
         //add active device count
-        [args appendString:@" -activeCount "];
-        [args appendFormat:@"%lu", (unsigned long)activeCount];
+        [arguments addObjectsFromArray:@[@"-activeCount", [NSString stringWithFormat:@"%lu", (unsigned long)activeCount]]];
     }
-    
-    return @[@"-c", [NSString stringWithFormat:@"\"%@\" %@", actionPath, args]];
+
+    return arguments;
 }

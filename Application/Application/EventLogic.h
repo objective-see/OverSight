@@ -59,7 +59,7 @@ AttributionChange* diffAttributions(NSArray* previous, NSArray* current);
 /* USER ACTION */
 
 //arguments for /bin/bash, to run user's action
-// one command string: the (quoted) path, followed by the args
+// path and args are passed as positional parameters, so never parsed by the shell
 NSArray<NSString*>* userActionArguments(NSString* actionPath, BOOL passArgs, int deviceType, NSControlStateValue state, NSNumber* pid, NSUInteger activeCount);
 
 #endif
