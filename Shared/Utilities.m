@@ -225,7 +225,7 @@ bail:
 // if so, return a default ('unknown') value
 NSString* valueForStringItem(NSString* item)
 {
-    return (nil != item) ? item : @"unknown";
+    return (nil != item) ? item : UNKNOWN_ITEM;
 }
 
 //find 'top-level' app of binary

@@ -82,6 +82,14 @@
 //action category
 #define CATEGORY_ACTION @"action"
 
+//action category, for unidentified processes
+// same, but without 'allow (always)'
+#define CATEGORY_ACTION_UNIDENTIFIED @"actionUnidentified"
+
+//placeholder for values that couldn't be determined
+// note: not unique, so never use to identify a process
+#define UNKNOWN_ITEM @"unknown"
+
 //support us button tag
 #define BUTTON_SUPPORT_US 100
 
