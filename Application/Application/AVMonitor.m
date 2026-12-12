@@ -1513,7 +1513,7 @@ bail:
     }
     
     //exec user specified action
-    // path and args are passed to the shell as parameters, never parsed as shell code
+    // via the shell to handle binaries and scripts
     execTask(SHELL, userActionArguments(action,
                                         [NSUserDefaults.standardUserDefaults boolForKey:PREF_EXECUTE_ACTION_ARGS],
                                         event.deviceType,

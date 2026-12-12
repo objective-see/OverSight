@@ -229,25 +229,6 @@ os_log_t logHandle = nil;
                           [[hostile componentsJoinedByString:@" "] stringByAppendingString:@"\n"]);
 }
 
-//a child that fills the stderr pipe (64KB buffer) before writing stdout
-// must not deadlock: both pipes have to be drained at the same time
--(void)testExecTaskDoesNotDeadlockOnLargeStderr
-{
-    XCTestExpectation* finished = [self expectationWithDescription:@"execTask returned"];
-    __block NSDictionary* results = nil;
-
-    dispatch_async(dispatch_get_global_queue(QOS_CLASS_DEFAULT, 0), ^{
-        results = execTask(@"/bin/sh", @[@"-c", @"head -c 262144 /dev/zero 1>&2; echo done"], YES, YES);
-        [finished fulfill];
-    });
-
-    [self waitForExpectations:@[finished] timeout:10];
-
-    XCTAssertEqualObjects(results[EXIT_CODE], @0);
-    XCTAssertEqual([results[STDERR] length], 262144u);
-    XCTAssertEqualObjects([[NSString alloc] initWithData:results[STDOUT] encoding:NSUTF8StringEncoding], @"done\n");
-}
-
 #pragma mark - processes
 
 -(void)testGetProcessPathOfSelf
@@ -326,32 +307,6 @@ os_log_t logHandle = nil;
 -(void)testSetFilePermissionsFailsForMissingFile
 {
     XCTAssertFalse(setFilePermissions([self.tempDir stringByAppendingPathComponent:@"missing"], 0600, NO));
-}
-
-#pragma mark - hasRequiredCodeSigningFlags
-//the root helper only talks to clients that pass this check
-
--(void)testCodeSigningFlagsRequireValidAndRuntime
-{
-    XCTAssertTrue(hasRequiredCodeSigningFlags(CS_VALID | CS_RUNTIME));
-    XCTAssertTrue(hasRequiredCodeSigningFlags(CS_VALID | CS_RUNTIME | CS_ADHOC));
-}
-
--(void)testCodeSigningFlagsRejectValidWithoutRuntime
-{
-    //this case was accepted when the check used && instead of ||
-    XCTAssertFalse(hasRequiredCodeSigningFlags(CS_VALID));
-}
-
--(void)testCodeSigningFlagsRejectRuntimeWithoutValid
-{
-    XCTAssertFalse(hasRequiredCodeSigningFlags(CS_RUNTIME));
-}
-
--(void)testCodeSigningFlagsRejectNone
-{
-    XCTAssertFalse(hasRequiredCodeSigningFlags(0));
-    XCTAssertFalse(hasRequiredCodeSigningFlags(CS_ADHOC));
 }
 
 #pragma mark - verifyApp

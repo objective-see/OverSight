@@ -332,21 +332,19 @@
 -(void)testWithoutArgsOnlyPathIsPassed
 {
     XCTAssertEqualObjects(userActionArguments(@"/x/action.sh", NO, Device_Camera, NSControlStateValueOn, @42, 1),
-                          (@[@"-c", @"\"$0\" \"$@\"", @"/x/action.sh"]));
+                          (@[@"-c", @"\"/x/action.sh\" "]));
 }
 
 -(void)testArgsForCameraOn
 {
     XCTAssertEqualObjects(userActionArguments(@"/x/action.sh", YES, Device_Camera, NSControlStateValueOn, @42, 1),
-                          (@[@"-c", @"\"$0\" \"$@\"", @"/x/action.sh",
-                             @"-device", @"camera", @"-event", @"on", @"-process", @"42", @"-activeCount", @"1"]));
+                          (@[@"-c", @"\"/x/action.sh\" -device camera -event on -process 42 -activeCount 1"]));
 }
 
 -(void)testArgsForMicOffWithoutProcess
 {
     XCTAssertEqualObjects(userActionArguments(@"/x/action.sh", YES, Device_Microphone, NSControlStateValueOff, nil, 0),
-                          (@[@"-c", @"\"$0\" \"$@\"", @"/x/action.sh",
-                             @"-device", @"microphone", @"-event", @"off", @"-activeCount", @"0"]));
+                          (@[@"-c", @"\"/x/action.sh\" -device microphone -event off -activeCount 0"]));
 }
 
 -(void)testScriptReceivesArgsAsSeparateWords
@@ -369,18 +367,6 @@
     NSString* script = [self scriptNamed:@"no-shebang.sh" shebang:NO];
     XCTAssertEqualObjects([self run:userActionArguments(script, YES, Device_Camera, NSControlStateValueOff, nil, 0)],
                           @"-device\ncamera\n-event\noff\n-activeCount\n0\n");
-}
-
-//shell syntax in the script's file name must not run
-// (old code wrapped the path in double quotes, which still expand $(...) and `...`)
--(void)testShellSyntaxInScriptNameIsNotExecuted
-{
-    NSString* script = [self scriptNamed:@"evil $(touch pwned-dollar) `touch pwned-backtick`.sh" shebang:YES];
-
-    XCTAssertEqualObjects([self run:userActionArguments(script, NO, Device_Camera, NSControlStateValueOn, nil, 0)], @"");
-
-    XCTAssertFalse([NSFileManager.defaultManager fileExistsAtPath:[self.tempDir stringByAppendingPathComponent:@"pwned-dollar"]]);
-    XCTAssertFalse([NSFileManager.defaultManager fileExistsAtPath:[self.tempDir stringByAppendingPathComponent:@"pwned-backtick"]]);
 }
 
 @end

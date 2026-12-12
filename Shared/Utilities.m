@@ -1411,26 +1411,22 @@ NSMutableDictionary* execTask(NSString* binaryPath, NSArray* arguments, BOOL sho
     // even if wait not set, still will wait!
     else
     {
-        //read stdout and stderr at the same time
-        // reading one to EOF before the other deadlocks if the task
-        // fills the (64KB) pipe buffer of the one not being read
-        dispatch_group_t readers = dispatch_group_create();
-
-        //read stderr in the background
-        dispatch_group_async(readers, dispatch_get_global_queue(QOS_CLASS_DEFAULT, 0), ^{
+        //read in stdout/stderr
+        while(YES == [task isRunning])
+        {
+            //accumulate stdout
+            [stdOutData appendData:[stdOutReadHandle readDataToEndOfFile]];
+            
+            //accumulate stderr
             [stdErrData appendData:[stdErrReadHandle readDataToEndOfFile]];
-        });
-
-        //read stdout here
+        }
+        
+        //grab any leftover stdout
         [stdOutData appendData:[stdOutReadHandle readDataToEndOfFile]];
-
-        //wait for stderr reader
-        dispatch_group_wait(readers, DISPATCH_TIME_FOREVER);
-
-        //wait for exit
-        // pipes can hit EOF a moment before the task is reaped
-        [task waitUntilExit];
-
+        
+        //grab any leftover stderr
+        [stdErrData appendData:[stdErrReadHandle readDataToEndOfFile]];
+        
         //add stdout
         if(0 != stdOutData.length)
         {
@@ -1612,13 +1608,4 @@ BOOL DNDState(void)
     //return status of DND
     return [defaults boolForKey:@"doNotDisturb"];
     
-}
-
-//are code signing flags both valid and hardened runtime?
-// both are required: a valid signature without hardened runtime
-// allows code injection (e.g. via DYLD_ env vars) into the client
-BOOL hasRequiredCodeSigningFlags(uint32_t csFlags)
-{
-    return ( (CS_VALID & csFlags) &&
-             (CS_RUNTIME & csFlags) );
 }

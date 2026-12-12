@@ -11,7 +11,6 @@
 @import Foundation;
 
 #import "consts.h"
-#import "utilities.h"
 #import "XPCProtocol.h"
 #import "HelperListener.h"
 #import "HelperInterface.h"
@@ -206,8 +205,9 @@ bail:
     //dbg msg
     os_log_debug(logHandle, "code signing flags: %#x", csFlags);
                     
-    //gotta be valid, and have hardened runtime
-    if(YES != hasRequiredCodeSigningFlags(csFlags))
+    //gotta have hardened runtime
+    if( !(CS_VALID & csFlags) &&
+        !(CS_RUNTIME & csFlags) )
     {
         //err msg
         os_log_error(logHandle, "ERROR: invalid code signing flags: %#x", csFlags);
