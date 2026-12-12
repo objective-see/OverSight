@@ -285,6 +285,36 @@
     XCTAssertEqual([self decide:[self event:Device_Camera state:NSControlStateValueOff path:nil] device:nil], NOTIFICATION_DELIVER);
 }
 
+//path of a process that exited before it could be looked up
+// resolved the same way AVMonitor does
+-(NSString*)pathOfExitedProcess
+{
+    NSTask* task = [[NSTask alloc] init];
+    task.executableURL = [NSURL fileURLWithPath:@"/usr/bin/true"];
+    XCTAssertTrue([task launchAndReturnError:nil]);
+    [task waitUntilExit];
+
+    XCTAssertNil(getProcessPath(task.processIdentifier));
+    return valueForStringItem(getProcessPath(task.processIdentifier));
+}
+
+//all unidentified processes share the same placeholder path
+// so a rule for one must not silence alerts for the others
+-(void)testAllowingUnidentifiedProcessDoesNotAllowOthers
+{
+    //user clicked 'Allow (always)' on an unidentified process
+    [self allow:[self pathOfExitedProcess] device:Device_Camera];
+
+    //a different process, also gone before lookup
+    XCTAssertEqual([self decide:[self event:Device_Camera state:NSControlStateValueOn path:[self pathOfExitedProcess]] device:BUILT_IN_CAMERA], NOTIFICATION_DELIVER);
+}
+
+-(void)testAllowingUnidentifiedProcessDoesNotAllowOthersOnMic
+{
+    [self allow:[self pathOfExitedProcess] device:Device_Microphone];
+    XCTAssertEqual([self decide:[self event:Device_Microphone state:NSControlStateValueOn path:[self pathOfExitedProcess]] device:BUILT_IN_MIC], NOTIFICATION_DELIVER);
+}
+
 @end
 
 #pragma mark - userActionArguments

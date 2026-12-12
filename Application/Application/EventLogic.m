@@ -151,7 +151,9 @@ bail:
 
     //client provided?
     // check if its allowed (match is simply: device and path)
-    if(nil != event.client)
+    // but never match unidentified processes, as they all share the same placeholder path
+    if( (nil != event.client) &&
+        (YES != [event.client.path isEqualToString:UNKNOWN_ITEM]) )
     {
         for(NSDictionary* allowedItem in [self.defaults objectForKey:PREFS_ALLOWED_ITEMS])
         {

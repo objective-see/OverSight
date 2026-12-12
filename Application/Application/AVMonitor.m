@@ -44,6 +44,9 @@ extern os_log_t logHandle;
     //action category
     UNNotificationCategory* actionCategory = nil;
     
+    //action category, for unidentified processes
+    UNNotificationCategory* unidentifiedCategory = nil;
+    
     //super
     self = [super init];
     if(nil != self)
@@ -87,8 +90,12 @@ extern os_log_t logHandle;
         //init category
         actionCategory = [UNNotificationCategory categoryWithIdentifier:CATEGORY_ACTION actions:@[allow, allowAlways, block] intentIdentifiers:@[] options:UNNotificationCategoryOptionCustomDismissAction];
         
+        //init category for unidentified processes
+        // no 'allow (always)', as there's no path to base a rule on
+        unidentifiedCategory = [UNNotificationCategory categoryWithIdentifier:CATEGORY_ACTION_UNIDENTIFIED actions:@[allow, block] intentIdentifiers:@[] options:UNNotificationCategoryOptionCustomDismissAction];
+        
         //set categories
-        [UNUserNotificationCenter.currentNotificationCenter setNotificationCategories:[NSSet setWithObjects:closeCategory, actionCategory, nil]];
+        [UNUserNotificationCenter.currentNotificationCenter setNotificationCategories:[NSSet setWithObjects:closeCategory, actionCategory, unidentifiedCategory, nil]];
         
         //per device events
         self.deviceEvents = [NSMutableDictionary dictionary];
@@ -1445,7 +1452,8 @@ bail:
         content.body = [NSString stringWithFormat:NSLocalizedString(@"Process: %@ (%@)", @"Process: %@ (%@)"), event.client.name, (0 != event.client.pid.intValue) ? event.client.pid : NSLocalizedString(@"pid: unknown", @"pid: unknown")];
         
         //set category
-        content.categoryIdentifier = CATEGORY_ACTION;
+        // unidentified processes can't be always allowed
+        content.categoryIdentifier = (YES == [event.client.path isEqualToString:UNKNOWN_ITEM]) ? CATEGORY_ACTION_UNIDENTIFIED : CATEGORY_ACTION;
         
         //set user info
         content.userInfo = @{EVENT_DEVICE:@(event.deviceType), EVENT_PROCESS_ID:event.client.pid, EVENT_PROCESS_PATH:event.client.path};
@@ -1783,6 +1791,17 @@ bail:
     {
         //dbg msg
         os_log_debug(logHandle, "user clicked 'Allow Always'");
+        
+        //unidentified process?
+        // don't save a rule (e.g. alert was shown by an older version)
+        if(YES == [processPath isEqualToString:UNKNOWN_ITEM])
+        {
+            //dbg msg
+            os_log_debug(logHandle, "process is unidentified, so not adding to list of allowed items");
+            
+            //done
+            goto bail;
+        }
         
         //load allowed items
         allowedItems = [[NSUserDefaults.standardUserDefaults objectForKey:PREFS_ALLOWED_ITEMS] mutableCopy];
