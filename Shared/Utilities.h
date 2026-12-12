@@ -133,4 +133,8 @@ BOOL hasAdminPrivileges(void);
 //get Do Not Distrub state
 BOOL DNDState(void);
 
+//are code signing flags both valid and hardened runtime?
+// used to vet XPC clients before trusting them
+BOOL hasRequiredCodeSigningFlags(uint32_t csFlags);
+
 #endif
