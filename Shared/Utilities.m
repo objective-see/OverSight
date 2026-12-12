@@ -1613,3 +1613,12 @@ BOOL DNDState(void)
     return [defaults boolForKey:@"doNotDisturb"];
     
 }
+
+//are code signing flags both valid and hardened runtime?
+// both are required: a valid signature without hardened runtime
+// allows code injection (e.g. via DYLD_ env vars) into the client
+BOOL hasRequiredCodeSigningFlags(uint32_t csFlags)
+{
+    return ( (CS_VALID & csFlags) &&
+             (CS_RUNTIME & csFlags) );
+}

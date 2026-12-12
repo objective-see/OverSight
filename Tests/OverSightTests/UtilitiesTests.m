@@ -328,6 +328,32 @@ os_log_t logHandle = nil;
     XCTAssertFalse(setFilePermissions([self.tempDir stringByAppendingPathComponent:@"missing"], 0600, NO));
 }
 
+#pragma mark - hasRequiredCodeSigningFlags
+//the root helper only talks to clients that pass this check
+
+-(void)testCodeSigningFlagsRequireValidAndRuntime
+{
+    XCTAssertTrue(hasRequiredCodeSigningFlags(CS_VALID | CS_RUNTIME));
+    XCTAssertTrue(hasRequiredCodeSigningFlags(CS_VALID | CS_RUNTIME | CS_ADHOC));
+}
+
+-(void)testCodeSigningFlagsRejectValidWithoutRuntime
+{
+    //this case was accepted when the check used && instead of ||
+    XCTAssertFalse(hasRequiredCodeSigningFlags(CS_VALID));
+}
+
+-(void)testCodeSigningFlagsRejectRuntimeWithoutValid
+{
+    XCTAssertFalse(hasRequiredCodeSigningFlags(CS_RUNTIME));
+}
+
+-(void)testCodeSigningFlagsRejectNone
+{
+    XCTAssertFalse(hasRequiredCodeSigningFlags(0));
+    XCTAssertFalse(hasRequiredCodeSigningFlags(CS_ADHOC));
+}
+
 #pragma mark - verifyApp
 //the root helper runs configure.sh only from bundles that pass verifyApp
 // so it must reject anything not signed by the given authority
