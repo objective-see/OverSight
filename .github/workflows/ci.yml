@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # projects are set up for Objective-See's Developer ID; sign ad-hoc instead
+  SIGNING: CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= OTHER_CODE_SIGN_FLAGS=--timestamp=none
+
+jobs:
+  test:
+    name: Unit tests
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Xcode version
+        run: xcodebuild -version
+
+      # OverSightTests has no host app: OverSight's monitors never start
+      - name: Run tests
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project Application/Application.xcodeproj \
+            -scheme OverSightTests \
+            -destination 'platform=macOS' \
+            -derivedDataPath build/DerivedData \
+            -resultBundlePath build/TestResults.xcresult \
+            $SIGNING
+
+      - name: Upload test results
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: TestResults
+          path: build/TestResults.xcresult
+          retention-days: 7
+
+  build:
+    name: Build app, installer and helper
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      # the app embeds 'OverSight Installer.app' (for uninstall) and the installer embeds the app;
+      # the real one is built and dropped in by hand for releases, so CI uses a minimal signed stand-in
+      - name: Create placeholder uninstaller
+        run: |
+          app="Application/Uninstaller/OverSight Installer.app"
+          mkdir -p "$app/Contents/MacOS"
+          cp /usr/bin/true "$app/Contents/MacOS/OverSight Installer"
+          /usr/libexec/PlistBuddy \
+            -c "Add :CFBundleIdentifier string com.objective-see.oversight.installer" \
+            -c "Add :CFBundleExecutable string OverSight Installer" \
+            -c "Add :CFBundlePackageType string APPL" \
+            "$app/Contents/Info.plist"
+          codesign --force --sign - "$app"
+
+      # same build folder for all, so the installer's script phase finds OverSight.app
+      - name: Build app
+        run: |
+          set -o pipefail
+          xcodebuild build -project Application/Application.xcodeproj -target Application \
+            -configuration Release SYMROOT="$PWD/build" $SIGNING
+
+      - name: Build helper and installer
+        run: |
+          set -o pipefail
+          xcodebuild build -project Installer/Installer.xcodeproj -target helper -target Installer \
+            -configuration Release SYMROOT="$PWD/build" $SIGNING
+
+      - name: Verify products
+        run: |
+          for app in "build/Release/OverSight.app" "build/Release/OverSight Installer.app"; do
+            codesign --verify --deep --strict "$app"
+            lipo -archs "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleExecutable' "$app/Contents/Info.plist" | sed "s|^|$app/Contents/MacOS/|")"
+          done
+          test -d "build/Release/OverSight Installer.app/Contents/Resources/OverSight.app"
+          test -x "build/Release/OverSight Installer.app/Contents/Library/LaunchServices/com.objective-see.oversight.uninstallHelper"
