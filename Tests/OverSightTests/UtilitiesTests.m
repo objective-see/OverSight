@@ -229,6 +229,25 @@ os_log_t logHandle = nil;
                           [[hostile componentsJoinedByString:@" "] stringByAppendingString:@"\n"]);
 }
 
+//a child that fills the stderr pipe (64KB buffer) before writing stdout
+// must not deadlock: both pipes have to be drained at the same time
+-(void)testExecTaskDoesNotDeadlockOnLargeStderr
+{
+    XCTestExpectation* finished = [self expectationWithDescription:@"execTask returned"];
+    __block NSDictionary* results = nil;
+
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_DEFAULT, 0), ^{
+        results = execTask(@"/bin/sh", @[@"-c", @"head -c 262144 /dev/zero 1>&2; echo done"], YES, YES);
+        [finished fulfill];
+    });
+
+    [self waitForExpectations:@[finished] timeout:10];
+
+    XCTAssertEqualObjects(results[EXIT_CODE], @0);
+    XCTAssertEqual([results[STDERR] length], 262144u);
+    XCTAssertEqualObjects([[NSString alloc] initWithData:results[STDOUT] encoding:NSUTF8StringEncoding], @"done\n");
+}
+
 #pragma mark - processes
 
 -(void)testGetProcessPathOfSelf
