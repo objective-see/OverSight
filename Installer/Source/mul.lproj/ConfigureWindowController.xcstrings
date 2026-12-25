@@ -16,6 +16,12 @@
             "state" : "translated",
             "value" : "Siguiente »"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgende »"
+          }
         }
       }
     },
@@ -33,6 +39,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Instalar"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Installeren"
           }
         }
       }
@@ -52,6 +64,12 @@
             "state" : "translated",
             "value" : "Si solicitado, permite que OverSight muestre notificaciones, configurando el estilo en \"Alertas\""
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sta OverSight, indien gevraagd, toe om meldingen te tonen en stel de stijl in op \"Meldingen\""
+          }
         }
       }
     },
@@ -69,6 +87,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Siguiente »"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgende »"
           }
         }
       }
@@ -88,6 +112,12 @@
             "state" : "translated",
             "value" : "¡Sí!"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja!"
+          }
         }
       }
     },
@@ -105,6 +135,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desinstalar"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwijderen"
           }
         }
       }
@@ -124,6 +160,12 @@
             "state" : "translated",
             "value" : "¿Apoyas OverSight?"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OverSight steunen?"
+          }
         }
       }
     },
@@ -141,6 +183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¿Nos das tu apoyo?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ons steunen?"
           }
         }
       }
@@ -160,6 +208,12 @@
             "state" : "translated",
             "value" : "No"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nee"
+          }
         }
       }
     },
@@ -177,6 +231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mahalo a los \"Friends de Objective-See\""
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mahalo aan de \"Friends of Objective-See\""
           }
         }
       }
@@ -196,6 +256,12 @@
             "state" : "translated",
             "value" : "Sin cargo, open-source y desarrollado por un único programador (amante de Mac)!  "
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Het is gratis, open-source en gemaakt door één (Mac-minnende) programmeur!"
+          }
         }
       }
     },
@@ -213,6 +279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Si el modo \"No Molestar\" está activado, las alertas de OverSight no se mostrarán"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als \"Niet storen\" is ingeschakeld, worden de meldingen van OverSight niet getoond"
           }
         }
       }

@@ -9,6 +9,12 @@
             "state" : "translated",
             "value" : "¡Se activó!"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werd actief!"
+          }
         }
       }
     },
@@ -19,6 +25,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se desactivó."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Werd inactief!"
           }
         }
       }
@@ -31,6 +43,12 @@
             "state" : "translated",
             "value" : "%@: deshabilitado"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: uigeschakeld"
+          }
         }
       }
     },
@@ -41,6 +59,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@: habilitado"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%: ingeschakeld"
           }
         }
       }
@@ -53,6 +77,12 @@
             "state" : "translated",
             "value" : "¡una nueva versión (%@) está disponible!"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "een nieuwe versie (%@) is beschikbaar!"
+          }
         }
       }
     },
@@ -63,6 +93,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dispositivos Activos:"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actieve apparaten:"
           }
         }
       }
@@ -75,6 +111,12 @@
             "state" : "translated",
             "value" : "Permitir (siempre)"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toegestaan (altijd)"
+          }
         }
       }
     },
@@ -85,6 +127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Permitir (una vez)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toegestaan (eenmalig)"
           }
         }
       }
@@ -97,6 +145,12 @@
             "state" : "translated",
             "value" : "Bloquear"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blokkeer"
+          }
         }
       }
     },
@@ -107,6 +161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cerrar"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluit"
           }
         }
       }
@@ -119,6 +179,12 @@
             "state" : "translated",
             "value" : "Dispositivo: %@"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apparaat"
+          }
         }
       }
     },
@@ -129,6 +195,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deshabilitar"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitschakelen"
           }
         }
       }
@@ -141,6 +213,12 @@
             "state" : "translated",
             "value" : "Habilitar"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inschakelen"
+          }
         }
       }
     },
@@ -151,6 +229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "error: no se pudieron cargar los patrons :/"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "fout: het laden van patrons is mislukt :/"
           }
         }
       }
@@ -169,6 +253,12 @@
             "state" : "translated",
             "value" : "ERROR: no se pudo terminar %1$@ (%2$@)"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FOUT: Het is niet gelukt om %1$@ (%2$@) te beëindigen"
+          }
         }
       }
     },
@@ -179,6 +269,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ERROR: OverSight no está autorizado para mostrar notificaciones."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FOUT: OverSight heeft geen toestemming om notificaties weer te geven."
           }
         }
       }
@@ -191,6 +287,12 @@
             "state" : "translated",
             "value" : "Error: la verificación de actualización falló"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fout: update check mislukt"
+          }
         }
       }
     },
@@ -201,6 +303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "La versión instalada (%@) es la más reciente."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De geïnstalleerde versie (%@),\nis de nieuwste."
           }
         }
       }
@@ -213,6 +321,12 @@
             "state" : "translated",
             "value" : "No hay Dispositivos Activos"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen Actieve Apparaten"
+          }
         }
       }
     },
@@ -223,6 +337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir Preferencias del Sistema..."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Systeeminstellingen…"
           }
         }
       }
@@ -235,6 +355,12 @@
             "state" : "translated",
             "value" : "Modo de notificación de OverSight configurado en %@."
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De meldingsinstelling van OverSight is ingesteld op %@."
+          }
         }
       }
     },
@@ -245,6 +371,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "pid: desconocido"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pid: onbekend"
           }
         }
       }
@@ -257,6 +389,12 @@
             "state" : "translated",
             "value" : "Por favor, autoriza (estilo: \"Alertas\") a través del panel de Notificaciones en Preferencias del Sistema."
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geef hiervoor toestemming (stijl: “Waarschuwingen”) via de tab Meldingen in Systeeminstellingen."
+          }
         }
       }
     },
@@ -267,6 +405,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Por favor, cambia a \"Alertas\" a través del panel de Notificaciones en Preferencias del Sistema."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wijzig dit alstublieft in “Waarschuwingen” via het Meldingen tab in Systeeminstellingen."
           }
         }
       }
@@ -285,6 +429,12 @@
             "state" : "translated",
             "value" : "Proceso: %1$@ (%2$@)"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Proces: %1$@ (%2$@)"
+          }
         }
       }
     },
@@ -295,6 +445,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "código de error del sistema: %d"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "systeem fout code: %d"
           }
         }
       }
@@ -307,6 +463,12 @@
             "state" : "translated",
             "value" : "desconocido"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "onbekend"
+          }
         }
       }
     },
@@ -317,6 +479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actualizar"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update"
           }
         }
       }
@@ -334,6 +502,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actualización disponible, pero no es compatible con macOS %1$ld.%2$ld"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Er is een update beschikbaar, maar deze wordt niet ondersteund op macOS %1$ld.%2$ld"
           }
         }
       }
