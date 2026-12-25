@@ -9,6 +9,12 @@
             "state" : "translated",
             "value" : "☑️ %@: ¡instalado!"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "☑️ %@: geïnstalleerd!"
+          }
         }
       }
     },
@@ -19,6 +25,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "☑️ %@: ¡desinstalado!"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "☑️ %@: verwijderd!"
           }
         }
       }
@@ -31,6 +43,12 @@
             "state" : "translated",
             "value" : "⚠️ Error: %@ falló"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "⚠️ Fout: %@ is mislukt"
+          }
         }
       }
     },
@@ -41,6 +59,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cerrar"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluiten"
           }
         }
       }
@@ -53,6 +77,12 @@
             "state" : "translated",
             "value" : "ERROR: Privilegios Insuficientes."
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FOUT: Onvoldoende rechten."
+          }
         }
       }
     },
@@ -63,6 +93,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salir"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verlaten"
           }
         }
       }
@@ -75,6 +111,12 @@
             "state" : "translated",
             "value" : "Para más información, ejecuta en la terminal:\nlog show --predicate=\"subsystem='com.objective-see.oversight'"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voor meer informatie voer je in de terminal het volgende uit:\nlog show --predicate=“subsystem=‘com.objective-see.oversight’”"
+          }
         }
       }
     },
@@ -85,6 +127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "instalar"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "installeren"
           }
         }
       }
@@ -97,6 +145,12 @@
             "state" : "translated",
             "value" : "Instalando..."
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wordt geïnstalleerd..."
+          }
         }
       }
     },
@@ -107,6 +161,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Siguiente »"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Volgende »"
           }
         }
       }
@@ -119,6 +179,12 @@
             "state" : "translated",
             "value" : "OverSight solo puede ser instalado / ejecutado en cuentas con privilegios administrativos"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OverSight kan alleen worden geïnstalleerd of uitgevoerd op accounts met beheerdersrechten"
+          }
         }
       }
     },
@@ -129,6 +195,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "¡Protege tu webcam & micrófono!"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beschermt je webcam en microfoon!"
           }
         }
       }
@@ -141,6 +213,12 @@
             "state" : "translated",
             "value" : "desinstalar"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "verwijder"
+          }
         }
       }
     },
@@ -151,6 +229,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desinstalando..."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wordt verwijderd…"
           }
         }
       }
@@ -163,6 +247,12 @@
             "state" : "translated",
             "value" : "Actualizar"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Upgrade"
+          }
         }
       }
     },
@@ -174,6 +264,12 @@
             "state" : "translated",
             "value" : "versión %@"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "versie %@"
+          }
         }
       }
     },
@@ -184,6 +280,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Versión %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versie: %@"
           }
         }
       }

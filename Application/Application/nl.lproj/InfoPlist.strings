@@ -1,0 +1,5 @@
+/* Bundle name */
+"CFBundleName" = "OverSight";
+
+/* Copyright (human-readable) */
+"NSHumanReadableCopyright" = "Copyright (c) 2021 Objective-See. Alle rechten voorbehouden.";

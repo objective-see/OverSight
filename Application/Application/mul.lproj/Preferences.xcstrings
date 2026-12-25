@@ -16,6 +16,12 @@
             "state" : "translated",
             "value" : "No mostrar una alerta cuando la cámara/micrófono se desactiven."
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon geen melding wanneer de camera/microfoon wordt gedeactiveerd."
+          }
         }
       }
     },
@@ -33,6 +39,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verificar Ahora"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nu controleren"
           }
         }
       }
@@ -52,6 +64,12 @@
             "state" : "translated",
             "value" : "Modo Sin Ícono"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modus zonder icoon"
+          }
         }
       }
     },
@@ -69,6 +87,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OverSight pasará los siguientes argumentos:\n-device <camera|microphone> -event <on|off> -process <pid> -activeCount <0..n>\n\nNotas:\n-process solo se especifica en eventos de activación.\n-activeCount es el número de dispositivos que siguen activos."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OverSight geeft de volgende argumenten mee:\n-device <camera|microphone> -event <on|off> -process <pid> -activeCount <0..n>\n\nOpmerkingen:\n-process wordt alleen opgegeven bij activeringsevents.\n-activeCount is het aantal apparaten dat nog actief is."
           }
         }
       }
@@ -88,6 +112,12 @@
             "state" : "translated",
             "value" : "Ignorar Dispositivo Externo"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extern apparaat negeren"
+          }
         }
       }
     },
@@ -105,6 +135,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ejecutar un script o un programa cuando se detecte un evento."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voer een script of programma uit wanneer een event wordt gedetecteerd."
           }
         }
       }
@@ -124,6 +160,12 @@
             "state" : "translated",
             "value" : "Navegar"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bladeren"
+          }
         }
       }
     },
@@ -141,6 +183,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iniciar automáticamente cada vez que inicies sesión."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch (her)starten bij elke aanmelding."
           }
         }
       }
@@ -160,6 +208,12 @@
             "state" : "translated",
             "value" : "Acción"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actie"
+          }
         }
       }
     },
@@ -177,6 +231,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Acción"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actie"
           }
         }
       }
@@ -196,6 +256,12 @@
             "state" : "translated",
             "value" : "Desactivar Alertas de 'Inactivo'"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meldingen voor 'Inactief' uitschakelen"
+          }
         }
       }
     },
@@ -213,6 +279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No comprobar automáticamente si hay nuevas versiones."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controleer niet automatisch op nieuwe versies."
           }
         }
       }
@@ -232,6 +304,12 @@
             "state" : "translated",
             "value" : "Iniciar al iniciar sesión"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starten bij aanmelden"
+          }
         }
       }
     },
@@ -249,6 +327,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Modo"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modus"
           }
         }
       }
@@ -268,6 +352,12 @@
             "state" : "translated",
             "value" : "Modo"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modus"
+          }
         }
       }
     },
@@ -285,6 +375,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ver Ítems Permitidos"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toegestane items bekijken"
           }
         }
       }
@@ -304,6 +400,12 @@
             "state" : "translated",
             "value" : "Ejecutar"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitvoeren"
+          }
         }
       }
     },
@@ -321,6 +423,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ruta..."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pad..."
           }
         }
       }
@@ -340,6 +448,12 @@
             "state" : "translated",
             "value" : "Actualizar"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update"
+          }
         }
       }
     },
@@ -357,6 +471,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Actualizar"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update"
           }
         }
       }
@@ -376,6 +496,12 @@
             "state" : "translated",
             "value" : "Ejecutar sin mostrar un ícono en la barra de menú de estado."
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uitvoeren zonder icoon in de menubalk."
+          }
         }
       }
     },
@@ -393,6 +519,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No mostrar una alerta cuando los dispositivos externos desencadenen un evento."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toon geen melding wanneer externe apparaten een event activeren."
           }
         }
       }
@@ -412,6 +544,12 @@
             "state" : "translated",
             "value" : "Pasar Argumentos"
           }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Argumenten doorgeven"
+          }
         }
       }
     },
@@ -429,6 +567,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desactivar Verificación de Actualizaciones"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updatecontrole uitschakelen"
           }
         }
       }
